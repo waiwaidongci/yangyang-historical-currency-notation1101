@@ -1,5 +1,6 @@
 """Wire publication, operator review and online evidence retrieval."""
 from . import decisions, journal, postings, semantics, withdrawals
+from .. import backup_compare
 
 
 def configure(db):
@@ -7,6 +8,7 @@ def configure(db):
     postings.setup(db)
     withdrawals.setup(db)
     decisions.setup(db)
+    backup_compare.setup(db)
 
 
 def publish(db, data):
@@ -38,6 +40,12 @@ ACTIONS = {
     'observation-review-queue': decisions.review_queue,
     'preview-withdrawal-impact': withdrawals.impact,
     'explain-retrieval': postings.explain_retrieval,
+    'compare-backup-snapshots': backup_compare.compare_action,
+    'compare-backup-snapshot': backup_compare.compare_action,
+    'backup-comparison-history': backup_compare.history_action,
+    'backup-comparison-list': backup_compare.history_action,
+    'switch-backup-comparison': backup_compare.switch_action,
+    'activate-backup-comparison': backup_compare.switch_action,
 }
 
 REPLAY_ACTIONS = set()

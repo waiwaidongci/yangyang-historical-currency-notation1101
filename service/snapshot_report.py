@@ -5,7 +5,17 @@ from hashlib import file_digest
 from pathlib import Path
 import sqlite3
 
+from .backup_compare import (
+    compare_checks,
+    compare_files,
+    compare_snapshot,
+    compare_snapshots,
+    load_check,
+)
 from .snapshot import integrity
+
+__all__ = ['inspect', 'quote_identifier', 'compare_snapshots', 'compare_snapshot',
+           'compare_files', 'compare_checks', 'load_check']
 
 
 def quote_identifier(name):

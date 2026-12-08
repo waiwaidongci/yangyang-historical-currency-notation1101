@@ -28,7 +28,8 @@ def parser_for(actions):
     demo.add_argument("--scenario", type=Path, default=Path("fixtures/demo.json"))
     demo.add_argument("--run-id", help="Reuse this value for idempotent retries")
     maintenance.register(sub)
-    reserved = {"serve", "actions", "audit", "demo", "call", "snapshot", "inspect-snapshot"}
+    reserved = {"serve", "actions", "audit", "demo", "call", "snapshot", "inspect-snapshot",
+                "compare-snapshots", "backup-comparisons", "switch-comparison"}
     for name in ("call", *sorted(actions)):
         if name in actions and name in reserved:
             raise ValueError(f"Reserved action name: {name}")
@@ -60,7 +61,7 @@ def main(argv=None):
     try:
         if args.command == "actions":
             result = {"actions": sorted(workflow.ACTIONS)}
-        elif args.command in {"snapshot", "inspect-snapshot"}:
+        elif args.command in maintenance.HANDLED_COMMANDS:
             result = maintenance.execute(args)
         else:
             app = Application(args.db, workflow.configure, workflow.ACTIONS,

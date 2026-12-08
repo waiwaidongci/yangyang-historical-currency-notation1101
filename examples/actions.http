@@ -91,3 +91,56 @@ Content-Type: application/json
   "year": 1865,
   "ledger": "Old Quay"
 }
+
+###
+
+# Backup content comparison (paths are on the API host/container filesystem).
+# Create the two snapshots first:
+#   python3 -m service --db /data/service.sqlite3 snapshot /data/backup-a.sqlite3
+#   ...change the batch...
+#   python3 -m service --db /data/service.sqlite3 snapshot /data/backup-b.sqlite3
+# Expected HTTP 200: result.verdict is "unchanged" or "changed"; when changed,
+# result.first_affected names the first published_record or staging_draft.
+POST {{base}}/v1/actions/compare-backup-snapshots
+Content-Type: application/json
+
+{
+  "left": "/data/backup-a.sqlite3",
+  "right": "/data/backup-b.sqlite3",
+  "scope": "published",
+  "batch": "river-ledger-batch"
+}
+
+###
+
+# Archive policy: unactivated staging drafts count as content too.
+POST {{base}}/v1/actions/compare-backup-snapshots
+Content-Type: application/json
+
+{
+  "left": "/data/backup-a.sqlite3",
+  "right": "/data/backup-b.sqlite3",
+  "scope": "all",
+  "batch": "river-ledger-batch-archive"
+}
+
+###
+
+# Query an old conclusion by comparison id.
+POST {{base}}/v1/actions/backup-comparison-history
+Content-Type: application/json
+
+{
+  "id": "derived:<sha256-of-content-binding>"
+}
+
+###
+
+# Read the current conclusion for a batch.
+POST {{base}}/v1/actions/backup-comparison-history
+Content-Type: application/json
+
+{
+  "batch": "river-ledger-batch",
+  "current": true
+}
