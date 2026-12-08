@@ -1,0 +1,259 @@
+[
+  {
+    "action": "stage-ledger-table",
+    "data": {
+      "packet": "first-issue",
+      "source": "River East transcription 38",
+      "entries": [
+        {
+          "id": "river-teller",
+          "region": "River East",
+          "ledger": "Old Quay",
+          "base_unit": "minim",
+          "start_year": 1860,
+          "end_year": 1885,
+          "denominations": {
+            "c": "12",
+            "m": "1",
+            "g": "144"
+          },
+          "authority": "Old Quay register folio 38"
+        },
+        {
+          "id": "expired-table",
+          "region": "River East",
+          "ledger": "Old Quay",
+          "base_unit": "minim",
+          "start_year": 1830,
+          "end_year": 1859,
+          "denominations": {
+            "c": "9",
+            "m": "1"
+          },
+          "authority": "Old Quay register folio 38"
+        },
+        {
+          "id": "unknown-ratio",
+          "region": "River East",
+          "ledger": "Old Quay",
+          "base_unit": "minim",
+          "start_year": 1860,
+          "end_year": 1885,
+          "denominations": {
+            "c": "1/0"
+          },
+          "authority": "Old Quay register folio 38"
+        }
+      ]
+    },
+    "expect": {
+      "packet": "first-issue",
+      "accepted": 2,
+      "rejected": 1
+    }
+  },
+  {
+    "action": "show-source-rejections",
+    "data": {
+      "packet": "first-issue"
+    },
+    "expect": {
+      "next_position": null,
+      "rejected": 1
+    }
+  },
+  {
+    "action": "activate-ledger-table",
+    "data": {
+      "packet": "first-issue",
+      "expected_version": 0
+    },
+    "expect": {
+      "version": 1
+    }
+  },
+  {
+    "action": "interpret-ledger-notation",
+    "data": {
+      "notation": "2 c + 1/2 m",
+      "region": "River East",
+      "year": 1865,
+      "ledger": "Old Quay"
+    },
+    "expect": {
+      "outcome": "ledger_expression_confirmed",
+      "match_ids": [
+        "river-teller"
+      ]
+    }
+  },
+  {
+    "action": "capture-ledger-reading",
+    "data": {
+      "case": "front-desk-query",
+      "query": {
+        "notation": "2 c + 1/2 m",
+        "region": "River East",
+        "year": 1865,
+        "ledger": "Old Quay"
+      }
+    },
+    "expect": {
+      "case": "front-desk-query",
+      "created": true
+    }
+  },
+  {
+    "action": "flag-evidence",
+    "data": {
+      "incident": "editorial-hold",
+      "record": "river-teller",
+      "effect": "block",
+      "cause": "Source discrepancy under review",
+      "expected_incident_sequence": 0
+    },
+    "expect": {
+      "incident_sequence": 1
+    }
+  },
+  {
+    "action": "interpret-ledger-notation",
+    "data": {
+      "notation": "2 c + 1/2 m",
+      "region": "River East",
+      "year": 1865,
+      "ledger": "Old Quay"
+    },
+    "expect": {
+      "outcome": "evidence_withheld"
+    }
+  },
+  {
+    "action": "replay-observation",
+    "data": {
+      "case": "front-desk-query"
+    },
+    "expect": {
+      "result_changed": true,
+      "live_outcome": "evidence_withheld"
+    }
+  },
+  {
+    "action": "review-observation",
+    "data": {
+      "case": "front-desk-query",
+      "operator": "desk-lead",
+      "note": "Upstream checked",
+      "verdict": "confirmed",
+      "expected_version": 1,
+      "expected_incident_sequence": 1
+    },
+    "error": 409
+  },
+  {
+    "action": "clear-evidence",
+    "data": {
+      "incident": "editorial-hold",
+      "cause": "Source team completed review",
+      "expected_incident_sequence": 1
+    },
+    "expect": {
+      "incident_sequence": 2
+    }
+  },
+  {
+    "action": "stage-ledger-table",
+    "data": {
+      "packet": "corrected-issue",
+      "source": "Amendment to River East transcription 38",
+      "entries": [
+        {
+          "id": "riverside-copy",
+          "region": "River East",
+          "ledger": "Old Quay",
+          "base_unit": "minim",
+          "start_year": 1860,
+          "end_year": 1885,
+          "denominations": {
+            "c": "10",
+            "m": "1"
+          },
+          "authority": "Old Quay register folio 38"
+        }
+      ]
+    },
+    "expect": {
+      "packet": "corrected-issue",
+      "accepted": 1,
+      "rejected": 0
+    }
+  },
+  {
+    "action": "activate-ledger-table",
+    "data": {
+      "packet": "corrected-issue",
+      "expected_version": 1
+    },
+    "expect": {
+      "version": 2
+    }
+  },
+  {
+    "action": "interpret-ledger-notation",
+    "data": {
+      "notation": "2 c + 1/2 m",
+      "region": "River East",
+      "year": 1865,
+      "ledger": "Old Quay"
+    },
+    "expect": {
+      "outcome": "conflicting_ledger_conventions",
+      "match_ids": [
+        "river-teller",
+        "riverside-copy"
+      ]
+    }
+  },
+  {
+    "action": "restore-ledger-table",
+    "data": {
+      "version": 1,
+      "expected_version": 2,
+      "reason": "Restore verified field copy"
+    },
+    "expect": {
+      "version": 3,
+      "restored_from": 1
+    }
+  },
+  {
+    "action": "interpret-ledger-notation",
+    "data": {
+      "notation": "2 c + 1/2 m",
+      "region": "River East",
+      "year": 1865,
+      "ledger": "Old Quay"
+    },
+    "expect": {
+      "outcome": "ledger_expression_confirmed",
+      "match_ids": [
+        "river-teller"
+      ]
+    }
+  },
+  {
+    "action": "review-observation",
+    "data": {
+      "case": "front-desk-query",
+      "operator": "desk-lead",
+      "note": "Verified source restored",
+      "verdict": "confirmed",
+      "expected_version": 3,
+      "expected_incident_sequence": 2
+    },
+    "expect": {
+      "verdict": "confirmed",
+      "ordinal": 1
+    }
+  }
+]

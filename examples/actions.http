@@ -1,0 +1,93 @@
+@base = http://127.0.0.1:19802
+
+GET {{base}}/health
+
+###
+
+GET {{base}}/v1/actions
+
+###
+
+# 1. Expected HTTP 200
+POST {{base}}/v1/actions/stage-ledger-table
+Content-Type: application/json
+
+{
+  "packet": "first-issue",
+  "source": "River East transcription 38",
+  "entries": [
+    {
+      "id": "river-teller",
+      "region": "River East",
+      "ledger": "Old Quay",
+      "base_unit": "minim",
+      "start_year": 1860,
+      "end_year": 1885,
+      "denominations": {
+        "c": "12",
+        "m": "1",
+        "g": "144"
+      },
+      "authority": "Old Quay register folio 38"
+    },
+    {
+      "id": "expired-table",
+      "region": "River East",
+      "ledger": "Old Quay",
+      "base_unit": "minim",
+      "start_year": 1830,
+      "end_year": 1859,
+      "denominations": {
+        "c": "9",
+        "m": "1"
+      },
+      "authority": "Old Quay register folio 38"
+    },
+    {
+      "id": "unknown-ratio",
+      "region": "River East",
+      "ledger": "Old Quay",
+      "base_unit": "minim",
+      "start_year": 1860,
+      "end_year": 1885,
+      "denominations": {
+        "c": "1/0"
+      },
+      "authority": "Old Quay register folio 38"
+    }
+  ]
+}
+
+###
+
+# 2. Expected HTTP 200
+POST {{base}}/v1/actions/show-source-rejections
+Content-Type: application/json
+
+{
+  "packet": "first-issue"
+}
+
+###
+
+# 3. Expected HTTP 200
+POST {{base}}/v1/actions/activate-ledger-table
+Content-Type: application/json
+
+{
+  "packet": "first-issue",
+  "expected_version": 0
+}
+
+###
+
+# 4. Expected HTTP 200
+POST {{base}}/v1/actions/interpret-ledger-notation
+Content-Type: application/json
+
+{
+  "notation": "2 c + 1/2 m",
+  "region": "River East",
+  "year": 1865,
+  "ledger": "Old Quay"
+}

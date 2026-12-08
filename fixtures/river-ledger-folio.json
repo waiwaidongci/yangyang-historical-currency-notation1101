@@ -1,0 +1,45 @@
+{
+  "packet": "first-issue",
+  "source": "River East transcription 38",
+  "entries": [
+    {
+      "id": "river-teller",
+      "region": "River East",
+      "ledger": "Old Quay",
+      "base_unit": "minim",
+      "start_year": 1860,
+      "end_year": 1885,
+      "denominations": {
+        "c": "12",
+        "m": "1",
+        "g": "144"
+      },
+      "authority": "Old Quay register folio 38"
+    },
+    {
+      "id": "expired-table",
+      "region": "River East",
+      "ledger": "Old Quay",
+      "base_unit": "minim",
+      "start_year": 1830,
+      "end_year": 1859,
+      "denominations": {
+        "c": "9",
+        "m": "1"
+      },
+      "authority": "Old Quay register folio 38"
+    },
+    {
+      "id": "unknown-ratio",
+      "region": "River East",
+      "ledger": "Old Quay",
+      "base_unit": "minim",
+      "start_year": 1860,
+      "end_year": 1885,
+      "denominations": {
+        "c": "1/0"
+      },
+      "authority": "Old Quay register folio 38"
+    }
+  ]
+}
